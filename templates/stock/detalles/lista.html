@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>Detalles de ordenes</h2>
+<a href="{% url 'agregar_detalle' %}" class="btn btn-success mb-3">Nuevo detalle</a>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>ID</th>
+        <th>Orden</th>
+        <th>Ingrediente</th>
+        <th>Cant. solicitada</th>
+        <th>Precio pactado</th>
+        <th>Subtotal</th>
+        <th>Cant. recibida</th>
+        <th>Cant. rechazada</th>
+        <th>Motivo rechazo</th>
+        <th>Lote</th>
+        <th>Control calidad</th>
+        <th>Acciones</th>
+    </tr>
+    {% for det in detalles %}
+    <tr>
+        <td>{{ det.id }}</td>
+        <td>
+            <a href="{% url 'detalle_orden' det.orden_compra.id %}">Orden #{{ det.orden_compra.id }}</a>
+        </td>
+        <td>{{ det.ingrediente.nombre_insumo }}</td>
+        <td>{{ det.cantidad_solicitada }}</td>
+        <td>{{ det.precio_pactado }}</td>
+        <td>{{ det.subtotal }}</td>
+        <td>{{ det.cantidad_recibida }}</td>
+        <td>{{ det.cantidad_rechazada }}</td>
+        <td>{{ det.motivo_rechazo }}</td>
+        <td>{{ det.lote_asignado }}</td>
+        <td>{{ det.get_control_calidad_display }}</td>
+        <td>
+            <a href="{% url 'editar_detalle' det.id %}" class="btn btn-warning btn-sm">Editar</a>
+            <a href="{% url 'eliminar_detalle' det.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

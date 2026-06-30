@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>Proveedores</h2>
+<a href="{% url 'agregar_proveedor' %}" class="btn btn-success mb-3">Nuevo proveedor</a>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>ID</th>
+        <th>Empresa</th>
+        <th>Nit/RUT</th>
+        <th>Contacto</th>
+        <th>Tel. fijo</th>
+        <th>Celular</th>
+        <th>Correo</th>
+        <th>Direccion</th>
+        <th>Ciudad</th>
+        <th>Entrega (dias)</th>
+        <th>Acciones</th>
+    </tr>
+    {% for prov in proveedores %}
+    <tr>
+        <td>{{ prov.id }}</td>
+        <td>{{ prov.nombre_empresa }}</td>
+        <td>{{ prov.nit_rut }}</td>
+        <td>{{ prov.nombre_contacto }}</td>
+        <td>{{ prov.telefono_fijo }}</td>
+        <td>{{ prov.celular }}</td>
+        <td>{{ prov.correo }}</td>
+        <td>{{ prov.direccion_fiscal }}</td>
+        <td>{{ prov.ciudad }}</td>
+        <td>{{ prov.tiempo_entrega_dias }}</td>
+        <td>
+            <a href="{% url 'editar_proveedor' prov.id %}" class="btn btn-warning btn-sm">Editar</a>
+            <a href="{% url 'eliminar_proveedor' prov.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

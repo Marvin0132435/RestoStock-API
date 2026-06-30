@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>Ordenes de compra</h2>
+<a href="{% url 'agregar_orden' %}" class="btn btn-success mb-3">Nueva orden</a>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>ID</th>
+        <th>Proveedor</th>
+        <th>Fecha creacion</th>
+        <th>Fecha entrega</th>
+        <th>Costo total</th>
+        <th>Estado</th>
+        <th>Metodo envio</th>
+        <th>Creado por</th>
+        <th>Acciones</th>
+    </tr>
+    {% for orden in ordenes %}
+    <tr>
+        <td>{{ orden.id }}</td>
+        <td>{{ orden.proveedor.nombre_empresa }}</td>
+        <td>{{ orden.fecha_creacion }}</td>
+        <td>{{ orden.fecha_entrega }}</td>
+        <td>{{ orden.costo_total }}</td>
+        <td>{{ orden.get_estado_orden_display }}</td>
+        <td>{{ orden.get_metodo_envio_display }}</td>
+        <td>{{ orden.usuario_creador.username }}</td>
+        <td>
+            <a href="{% url 'detalle_orden' orden.id %}" class="btn btn-info btn-sm">Ver detalles</a>
+            <a href="{% url 'editar_orden' orden.id %}" class="btn btn-warning btn-sm">Editar</a>
+            <a href="{% url 'eliminar_orden' orden.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

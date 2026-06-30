@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>Orden #{{ orden.id }} - {{ orden.proveedor.nombre_empresa }}</h2>
+
+<ul class="list-group mb-4">
+    <li class="list-group-item"><strong>Fecha creacion:</strong> {{ orden.fecha_creacion }}</li>
+    <li class="list-group-item"><strong>Fecha entrega:</strong> {{ orden.fecha_entrega }}</li>
+    <li class="list-group-item"><strong>Costo total:</strong> {{ orden.costo_total }}</li>
+    <li class="list-group-item"><strong>Estado:</strong> {{ orden.get_estado_orden_display }}</li>
+    <li class="list-group-item"><strong>Metodo de envio:</strong> {{ orden.get_metodo_envio_display }}</li>
+    <li class="list-group-item"><strong>Notas:</strong> {{ orden.notas_pedido }}</li>
+    <li class="list-group-item"><strong>Creado por:</strong> {{ orden.usuario_creador.username }}</li>
+</ul>
+
+<h3>Detalles de esta orden</h3>
+<a href="{% url 'agregar_detalle' %}" class="btn btn-success mb-3">Agregar detalle</a>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>ID</th>
+        <th>Ingrediente</th>
+        <th>Cant. solicitada</th>
+        <th>Precio pactado</th>
+        <th>Subtotal</th>
+        <th>Cant. recibida</th>
+        <th>Cant. rechazada</th>
+        <th>Motivo rechazo</th>
+        <th>Lote</th>
+        <th>Control calidad</th>
+        <th>Acciones</th>
+    </tr>
+    {% for det in detalles %}
+    <tr>
+        <td>{{ det.id }}</td>
+        <td>{{ det.ingrediente.nombre_insumo }}</td>
+        <td>{{ det.cantidad_solicitada }}</td>
+        <td>{{ det.precio_pactado }}</td>
+        <td>{{ det.subtotal }}</td>
+        <td>{{ det.cantidad_recibida }}</td>
+        <td>{{ det.cantidad_rechazada }}</td>
+        <td>{{ det.motivo_rechazo }}</td>
+        <td>{{ det.lote_asignado }}</td>
+        <td>{{ det.get_control_calidad_display }}</td>
+        <td>
+            <a href="{% url 'editar_detalle' det.id %}" class="btn btn-warning btn-sm">Editar</a>
+            <a href="{% url 'eliminar_detalle' det.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'lista_ordenes' %}" class="btn btn-secondary">Volver a ordenes</a>
+{% endblock %}

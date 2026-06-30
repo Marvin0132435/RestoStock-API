@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} detalle de orden</h2>
+
+<div class="mb-3 text-muted">
+    <strong>ID:</strong> {% if form.instance.pk %}{{ form.instance.id }}{% else %}se asigna al guardar{% endif %}
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Orden de compra</label>
+        {{ form.orden_compra }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ingrediente</label>
+        {{ form.ingrediente }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cantidad solicitada</label>
+        {{ form.cantidad_solicitada }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Precio pactado</label>
+        {{ form.precio_pactado }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cantidad recibida</label>
+        {{ form.cantidad_recibida }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cantidad rechazada</label>
+        {{ form.cantidad_rechazada }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Motivo de rechazo</label>
+        {{ form.motivo_rechazo }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Lote asignado</label>
+        {{ form.lote_asignado }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Control de calidad</label>
+        {{ form.control_calidad }}
+    </div>
+
+    <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

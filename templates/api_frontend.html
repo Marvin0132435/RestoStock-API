@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="card shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Panel de Consumo Asíncrono (REST API)</h2>
+        <button id="btnCargar" class="btn btn-success btn-lg">Cargar Insumos con Fetch</button>
+    </div>
+
+    <div id="mensaje-estado" class="alert alert-info d-none">Conectando con el servidor MySQL de forma asíncrona...</div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre del Insumo</th>
+                    <th>Stock Actual</th>
+                    <th>Ubicación en Almacén</th>
+                    <th>Categoría</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-ingredientes">
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Presiona el botón de arriba para consumir la API con JavaScript.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+document.getElementById('btnCargar').addEventListener('click', cargarIngredientesDesdeAPI);
+
+async function cargarIngredientesDesdeAPI() {
+    // 1. Configuración de cabeceras y URL (Reemplaza con tu token largo guardado)
+    const token = "TU_TOKEN_GENERADO_MANUALMENTE"; 
+    const url = "http://127.0.0.1:8000/api/ingredientes/";
+    
+    const mensaje = document.getElementById('mensaje-estado');
+    const tbody = document.getElementById('tabla-ingredientes');
+    
+    mensaje.classList.remove('d-none'); // Mostrar estado de carga
+
+    try {
+        // 2. Operación Asíncrona con Promesas (Await Fetch)
+        const respuesta = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Token ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Validar si la petición falló (ej: token inválido)
+        if (!respuesta.ok) {
+            throw new Error(`Error ${respuesta.status}: No autorizado o endpoint incorrecto`);
+        }
+
+        // 3. Convertir el flujo a formato JSON
+        const datos = await respuesta.json();
+        
+        // Limpiar contenedor
+        tbody.innerHTML = '';
+        mensaje.classList.add('d-none'); // Ocultar mensaje
+
+        if(datos.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-3">La base de datos MySQL está vacía. Agrega insumos desde el Admin de Django.</td></tr>`;
+            return;
+        }
+
+        // 4. Manipulación del DOM para inyectar dinámicamente las filas
+        datos.forEach(ingrediente => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+                <td><strong>#${ingrediente.id}</strong></td>
+                <td><span class="text-primary fw-bold">${ingrediente.nombre_insumo}</span></td>
+                <td>${ingrediente.stock_actual} ${ingrediente.unidad_medida}</td>
+                <td><span class="badge bg-warning text-dark">${ingrediente.ubicacion_almacen.toUpperCase()}</span></td>
+                <td><span class="badge bg-secondary">${ingrediente.categoria}</span></td>
+            `;
+            tbody.appendChild(fila);
+        });
+
+    } catch (error) {
+        mensaje.classList.remove('alert-info');
+        mensaje.classList.add('alert-danger');
+        mensaje.innerText = `Fallo en el Frontend: ${error.message}`;
+        console.error("Error detallado:", error);
+    }
+}
+</script>
+{% endblock %}

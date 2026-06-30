@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} ingrediente</h2>
+
+<div class="mb-3 text-muted">
+    <strong>ID:</strong> {% if form.instance.pk %}{{ form.instance.id }}{% else %}se asigna al guardar{% endif %}
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Proveedor</label>
+        {{ form.proveedor }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nombre insumo</label>
+        {{ form.nombre_insumo }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Stock actual</label>
+        {{ form.stock_actual }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Stock minimo</label>
+        {{ form.stock_minimo }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Stock maximo</label>
+        {{ form.stock_maximo }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Unidad de medida</label>
+        {{ form.unidad_medida }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Costo unitario</label>
+        {{ form.costo_unitario }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Categoria</label>
+        {{ form.categoria }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ubicacion almacen</label>
+        {{ form.ubicacion_almacen }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de vencimiento</label>
+        {{ form.fecha_vencimiento }}
+    </div>
+
+    <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

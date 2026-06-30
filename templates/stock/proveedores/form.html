@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} proveedor</h2>
+
+<div class="mb-3 text-muted">
+    <strong>ID:</strong> {% if form.instance.pk %}{{ form.instance.id }}{% else %}se asigna al guardar{% endif %}
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Nombre empresa</label>
+        {{ form.nombre_empresa }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nit o RUT</label>
+        {{ form.nit_rut }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nombre contacto</label>
+        {{ form.nombre_contacto }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Telefono fijo</label>
+        {{ form.telefono_fijo }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Celular</label>
+        {{ form.celular }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Correo</label>
+        {{ form.correo }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Direccion fiscal</label>
+        {{ form.direccion_fiscal }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ciudad</label>
+        {{ form.ciudad }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tiempo de entrega (dias)</label>
+        {{ form.tiempo_entrega_dias }}
+    </div>
+
+    <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

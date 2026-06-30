@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>{% if form.instance.pk %}Editar{% else %}Nueva{% endif %} orden de compra</h2>
+
+<div class="mb-3 text-muted">
+    <strong>ID:</strong> {% if form.instance.pk %}{{ form.instance.id }}{% else %}se asigna al guardar{% endif %}
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Proveedor</label>
+        {{ form.proveedor }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de entrega</label>
+        {{ form.fecha_entrega }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Costo total</label>
+        {{ form.costo_total }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estado de la orden</label>
+        {{ form.estado_orden }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Metodo de envio</label>
+        {{ form.metodo_envio }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Notas del pedido</label>
+        {{ form.notas_pedido }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">URL de factura adjunta</label>
+        {{ form.factura_adjunta_url }}
+    </div>
+
+    <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}
